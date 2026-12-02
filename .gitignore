@@ -1,0 +1,18 @@
+# Variables de entorno y credenciales (secretos de Google y del cliente)
+.env
+*.secret
+
+# Almacenamiento local persistente de Keycloak (base de datos H2)
+keycloak_data/*
+!keycloak_data/.gitkeep
+
+# Dependencias de Node.js
+node_modules/
+npm-debug.log*
+
+# Editores y archivos temporales
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store

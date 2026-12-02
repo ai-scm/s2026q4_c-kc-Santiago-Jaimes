@@ -1,0 +1,96 @@
+{
+  "realm": "semillero",
+  "displayName": "Semillero Keycloak",
+  "enabled": true,
+  "sslRequired": "external",
+  "registrationAllowed": false,
+  "loginWithEmailAllowed": true,
+  "duplicateEmailsAllowed": false,
+  "resetPasswordAllowed": false,
+  "rememberMe": false,
+  "roles": {
+    "realm": [
+      {
+        "name": "usuario",
+        "description": "Rol básico: puede entrar a la app Hola Mundo"
+      },
+      {
+        "name": "admin",
+        "description": "Puede ver la página de administración de la app Hola Mundo"
+      }
+    ]
+  },
+  "clients": [
+    {
+      "clientId": "app-hola-mundo",
+      "name": "App Hola Mundo",
+      "description": "Aplicación dummy del ejercicio (Node.js, Authorization Code + PKCE)",
+      "enabled": true,
+      "protocol": "openid-connect",
+      "publicClient": false,
+      "clientAuthenticatorType": "client-secret",
+      "secret": "${APP_CLIENT_SECRET:cambiar-este-secreto}",
+      "standardFlowEnabled": true,
+      "implicitFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "serviceAccountsEnabled": false,
+      "frontchannelLogout": true,
+      "rootUrl": "http://localhost:3000",
+      "baseUrl": "/",
+      "redirectUris": ["http://localhost:3000/callback"],
+      "webOrigins": ["http://localhost:3000"],
+      "attributes": {
+        "pkce.code.challenge.method": "S256",
+        "post.logout.redirect.uris": "http://localhost:3000/*"
+      }
+    }
+  ],
+  "users": [
+    {
+      "username": "ana.prueba",
+      "enabled": true,
+      "email": "ana.prueba@example.com",
+      "emailVerified": true,
+      "firstName": "Ana",
+      "lastName": "Prueba",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "${USUARIO_PRUEBA_PASSWORD:Semillero2026}",
+          "temporary": false
+        }
+      ],
+      "realmRoles": ["usuario", "admin"]
+    }
+  ],
+  "identityProviders": [
+    {
+      "alias": "google",
+      "displayName": "Google",
+      "providerId": "google",
+      "enabled": true,
+      "trustEmail": true,
+      "storeToken": false,
+      "addReadTokenRoleOnCreate": false,
+      "linkOnly": false,
+      "config": {
+        "clientId": "${GOOGLE_CLIENT_ID:pendiente}",
+        "clientSecret": "${GOOGLE_CLIENT_SECRET:pendiente}",
+        "defaultScope": "openid profile email",
+        "syncMode": "IMPORT",
+        "guiOrder": "1"
+      }
+    }
+  ],
+  "identityProviderMappers": [
+    {
+      "name": "rol-usuario-para-google",
+      "identityProviderAlias": "google",
+      "identityProviderMapper": "oidc-hardcoded-role-idp-mapper",
+      "config": {
+        "role": "usuario",
+        "syncMode": "INHERIT"
+      }
+    }
+  ]
+}

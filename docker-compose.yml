@@ -1,0 +1,46 @@
+services:
+  keycloak:
+    image: quay.io/keycloak/keycloak:26.4.0
+    container_name: keycloak
+    # start-dev: modo de desarrollo (HTTP, sin caché de temas, base H2 embebida)
+    # --import-realm: crea el realm semillero desde keycloak/import/ la primera vez
+    command: ["start-dev", "--import-realm"]
+    environment:
+      # Usuario administrador del realm master (solo para el primer arranque)
+      KC_BOOTSTRAP_ADMIN_USERNAME: ${KC_ADMIN_USER:-admin}
+      KC_BOOTSTRAP_ADMIN_PASSWORD: ${KC_ADMIN_PASSWORD:-admin}
+      KC_HEALTH_ENABLED: "true"
+      # Valores que reemplazan los ${...} de semillero-realm.json al importarlo.
+      # Los valores después de :- son de respaldo si .env no los define.
+      APP_CLIENT_SECRET: ${APP_CLIENT_SECRET:-cambiar-este-secreto}
+      GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-pendiente}
+      GOOGLE_CLIENT_SECRET: ${GOOGLE_CLIENT_SECRET:-pendiente}
+      USUARIO_PRUEBA_PASSWORD: ${USUARIO_PRUEBA_PASSWORD:-Semillero2026}
+    ports:
+      - "8080:8080"
+    volumes:
+      # Persistencia: base de datos H2 con realms, usuarios y configuración
+      - ./keycloak_data:/opt/keycloak/data
+      # Definición del realm a importar (solo lectura)
+      - ./keycloak/import:/opt/keycloak/data/import:ro
+    restart: unless-stopped
+
+  app:
+    build: ./app
+    image: app-hola-mundo:1.0
+    container_name: app-hola-mundo
+    # La app usa la red del host para llegar a Keycloak en http://localhost:8080,
+    # la misma URL que ve el navegador. Así el "issuer" de los tokens coincide.
+    # (network_mode: host funciona en Linux.)
+    network_mode: host
+    environment:
+      PORT: "3000"
+      APP_URL: http://localhost:3000
+      KEYCLOAK_URL: http://localhost:8080
+      KEYCLOAK_REALM: semillero
+      APP_CLIENT_ID: app-hola-mundo
+      APP_CLIENT_SECRET: ${APP_CLIENT_SECRET:-cambiar-este-secreto}
+      SESSION_SECRET: ${SESSION_SECRET:-cambiar-este-secreto-de-sesion}
+    depends_on:
+      - keycloak
+    restart: unless-stopped
