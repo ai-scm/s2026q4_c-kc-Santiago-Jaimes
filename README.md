@@ -91,15 +91,19 @@ Esperar los mensajes `Realm 'semillero' imported` y `Keycloak 26.4.0 ... started
 
 **Inicio de sesión con Google:** el usuario federado recibe el rol `usuario` mediante el mapper del Identity Provider.
 
-![Hola Mundo con Google](docs/img/01-hola-mundo-google.png)
+<img width="1920" height="1080" alt="Captura desde 2026-12-02 11-54-30" src="https://github.com/user-attachments/assets/5f883131-3cd6-46ec-8468-ec8dc3ae242c" />
+
 
 **Inicio de sesión con el usuario local `ana.prueba`:** tiene los roles `admin` y `usuario`.
 
-![Hola Mundo con usuario local](docs/img/02-hola-mundo-usuario-local.png)
+<img width="1920" height="1080" alt="Captura desde 2026-12-02 11-54-58" src="https://github.com/user-attachments/assets/424c1688-6b4d-481c-b8ee-0d0b7b943282" />
+
 
 **Autorización por rol:** `ana.prueba` puede ver la página de administración.
 
-![Página de administración](docs/img/03-pagina-admin.png)
+<img width="1920" height="1080" alt="Captura desde 2026-12-02 11-55-07" src="https://github.com/user-attachments/assets/f06931bd-9d42-442b-8490-f15256aede49" />
+
+
 
 ---
 
